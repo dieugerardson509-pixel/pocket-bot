@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROCKET BOT</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#08111f;color:white;
+ font-family:Arial,sans-serif;padding:20px
+}
+header{display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:30px}
+.logo{color:#37ddc2;font-size:23px;font-weight:bold}
+.tag{color:#37ddc2;font-size:12px}
+h2{font-size:25px}
+.card{background:#142238;padding:18px;
+ border-radius:14px;margin:15px 0}
+.label{color:#9baec5;font-size:13px}
+.value{font-size:25px;font-weight:bold;margin-top:10px}
+button{width:100%;padding:15px;border:0;
+ border-radius:10px;font-weight:bold;font-size:16px;
+ margin:7px 0;cursor:pointer}
+.start{background:#16b99c;color:#061b20}
+.stop{background:#263951;color:white}
+.signal{color:#37ddc2;font-size:22px;font-weight:bold}
+footer{color:#8496ad;text-align:center;
+ font-size:12px;margin-top:30px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">🤖 PROCKET BOT</div>
+ <div class="tag">● DEMO MODE</div>
+</header>
+
+<h2>Trading Dashboard</h2>
+<p class="label">Bienvenue sur votre robot de trading.</p>
+
+<div class="card">
+ <div class="label">Solde virtuel</div>
+ <div class="value">$1,000.00</div>
+</div>
+
+<div class="card">
+ <div class="label">Statut du robot</div>
+ <div class="value" id="status">ARRÊTÉ</div>
+ <p class="label" id="info">Aucune connexion au marché.</p>
+</div>
+
+<div class="card">
+ <div class="label">Dernier signal</div>
+ <div class="signal">AUCUN SIGNAL</div>
+ <p class="label">En attente de données de marché.</p>
+</div>
+
+<div class="card">
+ <div class="label">Statistiques</div>
+ <p>Transactions : 0</p>
+ <p>Gagnées : 0</p>
+ <p>Perdues : 0</p>
+ <p>Win rate : --</p>
+</div>
+
+<button class="start" onclick="startBot()">
+ DÉMARRER LE ROBOT DEMO
+</button>
+
+<button class="stop" onclick="stopBot()">
+ ARRÊTER LE ROBOT
+</button>
+
+<footer>
+ PROCKET BOT © 2026<br>
+ Interface de simulation - aucun ordre réel envoyé.
+</footer>
+
+<script>
+function startBot(){
+ document.getElementById("status").innerText="PRÊT";
+ document.getElementById("info").innerText=
+ "Interface activée. Connexion au marché non configurée.";
+}
+function stopBot(){
+ document.getElementById("status").innerText="ARRÊTÉ";
+ document.getElementById("info").innerText=
+ "Le robot est arrêté.";
+}
+</script>
+
+</body>
+</html>
