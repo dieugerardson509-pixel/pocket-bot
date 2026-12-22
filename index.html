@@ -1,174 +1,27 @@
+PROCKET BOT — REAL-TIME TRADING SIGNALS
 
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PROCKET BOT</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#07111f;color:white;font-family:Arial;padding:17px}
-header{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:22px;font-weight:bold;color:#36ddc1}
-.tag{color:#36ddc1;font-size:12px}
-h2{margin-top:30px}
-.card{background:#14243a;padding:17px;border-radius:13px;margin:13px 0}
-.muted{color:#91a6bf;font-size:13px}
-.big{font-size:27px;font-weight:bold;margin-top:9px}
-button,select{width:100%;padding:14px;border:0;border-radius:9px;margin:6px 0;font-weight:bold}
-.green{background:#13c5a2;color:#06151e}
-.red{background:#e34d65;color:white}
-.dark{background:#263b56;color:white}
-.buy{background:#13b98e;color:white;width:48%}
-.sell{background:#dc4b61;color:white;width:48%}
-.row{display:flex;justify-content:space-between;gap:8px}
-table{width:100%;font-size:12px;border-collapse:collapse}
-td,th{padding:9px 3px;border-bottom:1px solid #304158;text-align:left}
-</style>
-</head>
-<body>
-<header>
-<div class="logo">🤖 PROCKET BOT</div>
-<div class="tag">● DEMO</div>
-</header>
+Create a professional trading analysis website called PROCKET BOT.
 
-<h2>Trading Dashboard</h2>
-<p class="muted">Bienvenue dans votre espace de simulation.</p>
+Main objective
 
-<div class="card">
-<div class="muted">Capital virtuel</div>
-<div class="big" id="balance">$1,000.00</div>
-</div>
+Analyze real Pocket Option market data and provide BUY, SELL, or WAIT signals.
 
-<div class="card">
-<div class="muted">Prix simulé EUR/USD</div>
-<div class="big" id="price">1.10000</div>
-<div class="muted" id="market">Marché en attente</div>
-</div>
+Features
 
-<div class="card">
-<div class="muted">Mode de fonctionnement</div>
-<select id="mode">
-<option value="manual">Mode manuel</option>
-<option value="auto">Mode automatique DEMO</option>
-</select>
-<button class="green" onclick="start()">DÉMARRER LE ROBOT</button>
-<button class="dark" onclick="stop()">ARRÊTER LE ROBOT</button>
-<p id="status" class="muted">Robot arrêté.</p>
-</div>
+1. Allow users to select multiple currency pairs.
+2. Include OTC markets when reliable matching data is available.
+3. Allow selection of trade duration: 5s, 15s, 30s, 1m and 5m.
+4. Start analysis immediately when the user presses ANALYZE.
+5. Use technical indicators such as RSI, Moving Average and trend analysis.
+6. Display candlestick charts using verified market data.
+7. Show BUY, SELL or WAIT signals with analysis explanations.
+8. Provide voice announcements for signals.
+9. Save signal history and calculate actual win rate.
+10. Include DEMO mode for testing.
+11. Never generate fake market prices or fabricated signals.
+12. Show an error when real market data is unavailable.
+13. Use a professional dark interface suitable for Android phones.
 
-<div class="card">
-<div class="muted">Dernier signal simulé</div>
-<div class="big" id="signal">EN ATTENTE</div>
-<div class="muted" id="reason">Aucune analyse effectuée.</div>
-<div class="row">
-<button class="buy" onclick="trade('BUY')">BUY</button>
-<button class="sell" onclick="trade('SELL')">SELL</button>
-</div>
-</div>
+Important
 
-<div class="card">
-<b>Statistiques DEMO</b>
-<p>Transactions : <span id="total">0</span></p>
-<p>Gagnées : <span id="wins">0</span></p>
-<p>Perdues : <span id="losses">0</span></p>
-<p>Win rate : <span id="rate">0%</span></p>
-</div>
-
-<div class="card">
-<b>Historique</b>
-<table>
-<thead><tr><th>Direction</th><th>Résultat</th><th>Montant</th></tr></thead>
-<tbody id="history"><tr><td colspan="3">Aucune transaction</td></tr></tbody>
-</table>
-</div>
-
-<button class="dark" onclick="resetDemo()">RÉINITIALISER LE DEMO</button>
-
-<p class="muted" style="text-align:center;margin-top:25px">
-PROCKET BOT © 2026<br>
-Simulation uniquement. Aucun ordre réel envoyé.
-</p>
-
-<script>
-let balance=1000,total=0,wins=0,losses=0;
-let running=false,price=1.10000,timer=null;
-let prices=[];
-
-function update(){
- document.getElementById('balance').textContent='$'+balance.toFixed(2);
- document.getElementById('price').textContent=price.toFixed(5);
- document.getElementById('total').textContent=total;
- document.getElementById('wins').textContent=wins;
- document.getElementById('losses').textContent=losses;
- document.getElementById('rate').textContent=
- total?((wins/total)*100).toFixed(1)+'%':'0%';
-}
-
-function analyze(){
- let change=(Math.random()-.5)*0.0008;
- price+=change;
- prices.push(price);
- if(prices.length>10)prices.shift();
- document.getElementById('price').textContent=price.toFixed(5);
- if(prices.length<5)return;
- let avg=prices.reduce((a,b)=>a+b,0)/prices.length;
- let direction=price>avg?'BUY':'SELL';
- document.getElementById('signal').textContent=direction;
- document.getElementById('reason').textContent=
- 'Signal de simulation basé sur une moyenne mobile.';
- document.getElementById('market').textContent='Simulation active';
- if(running && document.getElementById('mode').value==='auto'){
-  trade(direction);
- }
-}
-
-function trade(direction){
- if(!running){
-  document.getElementById('status').textContent=
-  'Démarrez le robot avant de simuler une transaction.';
-  return;
- }
- let amount=10;
- if(balance<amount)return;
- let win=Math.random()<0.5;
- total++;
- if(win){wins++;balance+=8}
- else{losses++;balance-=10}
- let tr=document.createElement('tr');
- tr.innerHTML='<td>'+direction+'</td><td>'+
- (win?'GAGNÉ':'PERDU')+'</td><td>$10</td>';
- let history=document.getElementById('history');
- if(total===1)history.innerHTML='';
- history.prepend(tr);
- update();
-}
-
-function start(){
- if(running)return;
- running=true;
- document.getElementById('status').textContent='Simulation démarrée.';
- analyze();
- timer=setInterval(analyze,3000);
-}
-
-function stop(){
- running=false;
- clearInterval(timer);
- document.getElementById('status').textContent='Robot arrêté.';
-}
-
-function resetDemo(){
- stop();
- balance=1000;total=0;wins=0;losses=0;
- prices=[];
- document.getElementById('history').innerHTML=
- '<tr><td colspan="3">Aucune transaction</td></tr>';
- document.getElementById('signal').textContent='EN ATTENTE';
- document.getElementById('reason').textContent='Aucune analyse effectuée.';
- update();
-}
-update();
-</script>
-</body>
-</html>
+Do not claim guaranteed profits or guaranteed signal accuracy. Do not execute real trades without an authorized integration.
